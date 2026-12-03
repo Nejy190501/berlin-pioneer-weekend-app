@@ -25,14 +25,6 @@ A modern, interactive, and beautifully designed web application built to manage 
 - 💫 **Smooth Animations**: Transitions and micro-interactions powered by `motion/react`.
 - ℹ️ **Practical Info Tab**: Quick access to essential information (maps, transport, contacts).
 
-## 📸 Screenshots
-
-*(Replace these placeholders with actual screenshots of your app once ready)*
-
-| Schedule View | Event Details | Practical Info |
-| :---: | :---: | :---: |
-| <img src="https://via.placeholder.com/250x500.png?text=Schedule+View" alt="Schedule" width="200"/> | <img src="https://via.placeholder.com/250x500.png?text=Event+Details" alt="Event Details" width="200"/> | <img src="https://via.placeholder.com/250x500.png?text=Info+Tab" alt="Info" width="200"/> |
-
 ## 🛠️ Tech Stack
 
 | Component | Technology |
