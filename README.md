@@ -45,8 +45,8 @@ A modern, interactive, and beautifully designed web application built to manage 
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Nejy190501/week-end-pionnier-berlin.git
-   cd week-end-pionnier-berlin
+   git clone https://github.com/Nejy190501/berlin-pioneer-weekend-app.git
+   cd berlin-pioneer-weekend-app
    ```
 
 2. **Install dependencies:**
@@ -101,7 +101,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Jean Yves Nkwane**  
 
 - 🐙 GitHub: [@Nejy190501](https://github.com/Nejy190501)
-- 💼 LinkedIn: [Jean Yves Nkwane](#) *(Update your link here)*
+- 💼 LinkedIn: [Jean Yves Nkwane](https://www.linkedin.com/in/jean-yves-nkwane)
 
 ---
 <div align="center">
