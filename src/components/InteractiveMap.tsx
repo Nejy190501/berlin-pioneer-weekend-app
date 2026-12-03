@@ -362,35 +362,55 @@ export default function InteractiveMap({
 
       const popupContent = document.createElement("div");
       popupContent.className = "p-2 font-sans space-y-1.5 min-w-[200px]";
-      popupContent.innerHTML = `
-        <div class="space-y-0.5">
-          <span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded border leading-none inline-block ${
-            loc.category === "rendezvous"
-              ? "bg-teal-555/10 text-teal-850 border-teal-200"
-              : loc.category === "cafe"
-              ? "bg-amber-555/10 text-amber-850 border-amber-200"
-              : loc.category === "food"
-              ? "bg-emerald-555/10 text-emerald-850 border-emerald-200"
-              : "bg-blue-555/10 text-blue-800 border-blue-200"
-          }">
-            ${
-              loc.category === "rendezvous"
-                ? "Rendez-vous"
-                : loc.category === "cafe"
-                ? "Café / Boulangerie"
-                : loc.category === "food"
-                ? "Restauration"
-                : "Visite / Balade"
-            }
-          </span>
-          <h4 class="font-bold text-stone-850 text-xs mt-1 leading-snug">${loc.name}</h4>
-        </div>
-        <p class="text-[11px] text-stone-600 leading-normal font-medium">${loc.desc}</p>
-        <div class="text-[10px] text-stone-400 font-mono truncate">${loc.location}</div>
-        <a href="${loc.directionUrl}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-1.5 bg-stone-900 hover:bg-black text-[10px] text-white font-semibold rounded-lg transition-colors no-underline select-none mt-1">
-          Ouvrir l'itinéraire GPS →
-        </a>
-      `;
+
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "space-y-0.5";
+
+      const badge = document.createElement("span");
+      const badgeColor =
+        loc.category === "rendezvous"
+          ? "bg-teal-555/10 text-teal-850 border-teal-200"
+          : loc.category === "cafe"
+          ? "bg-amber-555/10 text-amber-850 border-amber-200"
+          : loc.category === "food"
+          ? "bg-emerald-555/10 text-emerald-850 border-emerald-200"
+          : "bg-blue-555/10 text-blue-800 border-blue-200";
+      badge.className = `text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded border leading-none inline-block ${badgeColor}`;
+      badge.textContent =
+        loc.category === "rendezvous"
+          ? "Rendez-vous"
+          : loc.category === "cafe"
+          ? "Café / Boulangerie"
+          : loc.category === "food"
+          ? "Restauration"
+          : "Visite / Balade";
+
+      const titleEl = document.createElement("h4");
+      titleEl.className = "font-bold text-stone-850 text-xs mt-1 leading-snug";
+      titleEl.textContent = loc.name;
+
+      headerDiv.appendChild(badge);
+      headerDiv.appendChild(titleEl);
+
+      const descEl = document.createElement("p");
+      descEl.className = "text-[11px] text-stone-600 leading-normal font-medium";
+      descEl.textContent = loc.desc;
+
+      const locEl = document.createElement("div");
+      locEl.className = "text-[10px] text-stone-400 font-mono truncate";
+      locEl.textContent = loc.location;
+
+      const linkEl = document.createElement("a");
+      linkEl.href = loc.directionUrl.startsWith("https://") ? loc.directionUrl : "#";
+      linkEl.target = "_blank";
+      linkEl.rel = "noopener noreferrer";
+      linkEl.className = "block w-full text-center py-1.5 bg-stone-900 hover:bg-black text-[10px] text-white font-semibold rounded-lg transition-colors no-underline select-none mt-1";
+      linkEl.textContent = "Ouvrir l'itinéraire GPS →";
+
+      popupContent.appendChild(headerDiv);
+      popupContent.appendChild(descEl);
+      popupContent.appendChild(locEl);
+      popupContent.appendChild(linkEl);
 
       const marker = L.marker([loc.lat, loc.lng], { icon: markerIcon })
         .addTo(map)
